@@ -12,6 +12,7 @@ with Mongoose 6; stay on mongodb 4 / Mongoose 6 (maestro README).
   2. Mongo TTL expiry → no softDelete. `cronLock` (`expireAfterSeconds: 0`), metric rollups, `apiAccess` raw, `cronExecution`.
   3. Constant machine writes → no audit. Locks, metrics. Basis: `auditPlugin` does an extra `findById` and an audit insert per update.
 - Every skip is recorded **with its reason** in `scripts/checks/plugin-exemptions.json`. An unlisted gap fails the gate (existing gaps are baselined debt).
+- **One field out of the history:** a bookkeeping field on an audited record (unread counters, link versions) is marked `audit: false`; it is left out of every entry, and a save changing only such fields writes none (D213). Never for a field a person would want to see changed.
 - **Note:** `{company:1,_id:1}` comes from `lifeCyclePlugin` only, and only on a schema with a `company` path (2026-11-09). `auditPlugin` still sets `timestamps: true` next to `lifeCyclePlugin`'s own timestamp hooks; the two differ in behavior, so simplifying them is an open roadmap decision (P6). Keep applying both.
 - **Why:** D12. **Enforce:** check `plugins`. Exemptions live in `scripts/checks/plugin-exemptions.json`, one fixed reason per plugin; lifeCycle has none.
 
