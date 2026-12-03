@@ -61,6 +61,7 @@ with Mongoose 6; stay on mongodb 4 / Mongoose 6 (maestro README).
 
 ### DB-07 · MUST · References, embedding, snapshots
 - **Reference by default:** ObjectId + snippet allowlist ([snippets.md](snippets.md)).
+- **Media of one kind:** a media field that holds only one kind of file declares it on its path (`mediaKind: "video"`); core refuses a file of another kind on every write (D217). Every video field declares it.
 - **Snapshot:** commercial and legal records snapshot their inputs at transaction time. Order, sale, rental and appointment lines keep the price, tax, currency, product/unit name and the customer + billing address as they were. Later edits to the source never change past documents.
 - **Embed** only parent-owned, bounded data that is never queried on its own (e.g. a location's address, a payment plan's installments).
 - **Separate collection:** unbounded children (messages, audit, movements) are always their own collection.
